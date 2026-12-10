@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico de IA para Hotéis e Pousadas | Meu Hotel Online</title>
+<meta name="description" content="Diagnóstico gratuito de inteligência artificial para hotéis e pousadas. Dez perguntas rápidas e você recebe as frentes prioritárias e uma estimativa de horas economizadas por mês.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnóstico de IA para Hotéis e Pousadas | Meu Hotel Online">
+<meta property="og:description" content="Descubra em 3 minutos onde a IA economiza tempo e traz receita no seu hotel.">
+<meta property="og:site_name" content="Meu Hotel Online">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/png" href="../assets/images/logo-meu-hotel-online.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Paleta oficial Meu Hotel Online: navy #002b49/#001726, teal #00a8b5, gold #facc15 */
+:root{--bg:#001726;--bg2:#002b49;--ink:#e8f0f4;--mute:#9db0bc;--teal:#00a8b5;--teal2:#00c4d4;--gold:#facc15;--line:rgba(0,168,181,.18);--card:rgba(255,255,255,.04)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site{position:sticky;top:0;z-index:10;background:rgba(0,23,38,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site .in{max-width:1100px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto;background:#fff;border-radius:8px;padding:3px}
+.brand b{font:800 17px/1 "Plus Jakarta Sans",sans-serif;color:#fff}
+.brand b span{color:var(--teal2)}
+.site .back{font-size:14px;color:var(--mute);text-decoration:none}
+.site .back:hover{color:#fff}
+
+.top{background:radial-gradient(ellipse at top,rgba(0,168,181,.22),transparent 65%),var(--bg2);border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);background:rgba(0,168,181,.1);border:1px solid rgba(0,168,181,.3);border-radius:99px;padding:5px 12px;margin-bottom:16px}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:800;color:#fff}
+.top h1 em{font-style:normal;color:var(--gold)}
+.top p{max-width:60ch;margin:14px 0 0;color:#c9d6de}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));width:0;transition:width .3s}
+.q{font-size:clamp(21px,3vw,27px);font-weight:700;margin-bottom:20px;color:#fff}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.1);background:transparent;color:var(--ink);font-size:16px}
+.opt:hover{border-color:var(--teal)}
+.opt[aria-pressed=true]{border-color:var(--gold);background:rgba(250,204,21,.08)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--teal);background:transparent;color:var(--teal2);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.pri:hover{background:var(--teal2);border-color:var(--teal2)}
+.btn:disabled{opacity:.4;cursor:default}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input.t{width:100%;min-height:48px;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);color:var(--ink)}
+input.t:focus{border-color:var(--teal)}
+.hint{color:var(--mute);font-size:14px;margin-top:8px}
+
+#res{display:none}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center;margin-bottom:28px}
+.big{font:800 clamp(64px,12vw,104px)/1 "Plus Jakarta Sans",sans-serif;color:var(--gold)}
+.big small{font-size:.3em;color:var(--mute)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+.stat b{display:block;font:700 26px/1.1 "Plus Jakarta Sans",sans-serif;white-space:nowrap;color:#fff}
+.stat span{font-size:14px;color:var(--mute)}
+.fr{border-top:1px solid var(--line);padding:18px 0}
+.frh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.frh h3{font-size:19px;color:#fff}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute);white-space:nowrap}
+.tag.hi{background:var(--gold);color:#001726}
+.meter{height:8px;background:rgba(255,255,255,.08);border-radius:99px;margin:10px 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.fr p{margin:6px 0 0;color:var(--mute)}
+.fr p b{color:var(--ink)}
+.cta{background:linear-gradient(135deg,#06406b,#002b49);border:1px solid rgba(0,168,181,.35);border-radius:20px;padding:clamp(20px,4vw,32px);margin-top:24px}
+.cta h2{font-size:clamp(22px,3vw,28px);color:#fff}
+.cta p{color:#c9d6de;margin:10px 0 16px}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn:not(.pri){border-color:rgba(255,255,255,.5);color:#fff}
+.note{font-size:14px;margin-top:12px;color:#c9d6de;white-space:pre-line}
+details{margin-top:22px;color:var(--mute);font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;padding:24px 16px}
+.foot a{color:var(--teal2)}
+@media(max-width:600px){.score{grid-template-columns:1fr}.site .back span{display:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="in">
+    <a class="brand" href="../"><img src="../assets/images/logo-meu-hotel-online.png" alt="" width="40" height="40"><b>Meu Hotel <span>Online</span></b></a>
+    <a class="back" href="../">&larr; <span>Sites para hotéis e pousadas</span></a>
+  </div>
+</header>
+
+<section class="top band">
+  <div class="wrap">
+    <div class="kicker">Diagnóstico gratuito de IA</div>
+    <h1>Onde a IA <em>economiza tempo e traz receita</em> no seu hotel?</h1>
+    <p>Dez perguntas rápidas, cerca de 3 minutos. No fim você recebe as frentes prioritárias para o seu hotel e uma estimativa de horas economizadas por mês.</p>
+  </div>
+</section>
+
+<main class="quiz band">
+  <div class="wrap">
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+</main>
+
+<section class="band" id="res">
+  <div class="wrap">
+    <div class="score">
+      <div class="big" id="sc">0<small>/100</small></div>
+      <div>
+        <h2 id="rt" style="font-size:clamp(24px,3.4vw,32px)">Potencial de IA</h2>
+        <div class="stats">
+          <div class="stat"><b id="hh">0 h</b><span>economizadas por mês (estimativa)</span></div>
+          <div class="stat"><b id="top3">3</b><span>frentes para começar</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="fronts"></div>
+    <div class="cta">
+      <h2>Quer o plano de implantação completo?</h2>
+      <p>A Meu Hotel Online entrega o plano passo a passo para a equipe de TI do seu hotel implantar as frentes acima: ferramentas e configuração, modelos de texto e instruções prontas, regras de uso de dados (LGPD), roteiro de treinamento da equipe e como medir o resultado.</p>
+      <div class="row">
+        <a class="btn pri" id="wa" href="#">Quero o plano no WhatsApp</a>
+        <button class="btn" id="cp">Copiar diagnóstico</button>
+        <button class="btn" id="again">Refazer</button>
+      </div>
+      <div class="note" id="msg"></div>
+    </div>
+    <details>
+      <summary>Como a estimativa de horas é calculada</summary>
+      <p>Usamos o ponto médio de cada faixa que você escolheu e premissas conservadoras: responder uma avaliação leva cerca de 6 minutos sem IA e 1,5 minuto com IA; cerca de 40% das mensagens de hóspedes são perguntas repetidas, com economia de 2,5 minutos cada; atualizar textos de OTAs, site e redes economiza de 2 a 6 horas por mês; e a IA reduz em cerca de 30% o tempo da gerência com e-mails, relatórios e escalas. Revenue não entra nas horas, porque o ganho dele aparece na diária média. É uma estimativa para orientar a conversa, não uma promessa de resultado.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="foot">
+  © 2026 Meu Hotel Online · <a href="../">meuhotelonline.com.br</a> · WhatsApp (21) 99731-6583<br>
+  As respostas ficam só no seu navegador. Nada é enviado até você clicar em “Quero o plano”.
+</footer>
+
+<script>
+{
+const CONFIG={whatsapp:"5521997316583"}; // mesmo número de assets/js/main.js (CONFIG.WHATSAPP_DEFAULT_PHONE)
+const Q=[
+ {id:"porte",t:"Quantos quartos o hotel tem?",o:["Até 30","31 a 80","81 a 200","Mais de 200"]},
+ {id:"aval",t:"Quantas avaliações novas chegam por mês (Google, Booking, TripAdvisor…)?",o:["Menos de 20","20 a 60","60 a 150","Mais de 150"]},
+ {id:"resp",t:"Quantas dessas avaliações recebem resposta hoje?",o:["Quase nenhuma","Algumas","A maioria","Todas"]},
+ {id:"msg",t:"Quantas mensagens de hóspedes chegam por dia (WhatsApp, e-mail, chat)?",o:["Menos de 10","10 a 30","30 a 80","Mais de 80"]},
+ {id:"estr",t:"Que parte dos hóspedes é estrangeira?",o:["Menos de 10%","10% a 30%","30% a 50%","Mais de 50%"]},
+ {id:"noite",t:"Uma mensagem que chega às 23h é respondida quando?",o:["Na hora, temos plantão","Na manhã seguinte","Às vezes se perde"]},
+ {id:"cont",t:"Com que frequência vocês atualizam os textos de OTAs, site e redes sociais?",o:["Toda semana","Todo mês","Raramente"]},
+ {id:"preco",t:"Como os preços das diárias são definidos?",o:["Com sistema de revenue (RMS)","Em planilha, revisada com frequência","Manualmente, poucas vezes por mês"]},
+ {id:"int",t:"Quanto tempo a gerência gasta por semana com e-mails internos, relatórios e escalas?",o:["Menos de 2 h","2 a 5 h","5 a 10 h","Mais de 10 h"]},
+ {id:"ia",t:"Como a equipe usa IA hoje?",o:["Não usa","Alguns usam ChatGPT por conta própria","Uso organizado, com regras e ferramentas"]}
+];
+const KEY="mho-diag-ia-v1";
+let st={step:-1,hotel:"",nome:"",a:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a)st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=document.getElementById("card"),res=document.getElementById("res"),quiz=document.querySelector(".quiz");
+const clamp=v=>Math.max(5,Math.min(100,Math.round(v)));
+
+function render(){
+  quiz.style.display="";res.style.display="none";
+  if(st.step<0){
+    card.innerHTML=`<h2 class="q">Vamos começar</h2>
+      <label class="f" for="hotel">Nome do hotel ou pousada</label><input class="t" id="hotel" autocomplete="organization" value="${esc(st.hotel)}">
+      <label class="f" for="nome">Seu nome</label><input class="t" id="nome" autocomplete="name" value="${esc(st.nome)}">
+      <div class="hint">Opcional. Serve só para identificar o diagnóstico quando você falar com a gente.</div>
+      <div class="nav"><span></span><button class="btn pri" id="go">Começar diagnóstico</button></div>`;
+    document.getElementById("go").onclick=()=>{st.hotel=document.getElementById("hotel").value.trim();st.nome=document.getElementById("nome").value.trim();st.step=0;save();render();};
+    return;
+  }
+  if(st.step>=Q.length){showRes();return;}
+  const q=Q[st.step],cur=st.a[q.id];
+  card.innerHTML=`<div class="prog"><span>${st.step+1} de ${Q.length}</span><div class="bar"><i style="width:${(st.step/Q.length)*100}%"></i></div></div>
+    <h2 class="q">${esc(q.t)}</h2>
+    <div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${cur===i}">${esc(o)}</button>`).join("")}</div>
+    <div class="nav"><button class="btn" id="back">Voltar</button><button class="btn pri" id="next" ${cur===undefined?"disabled":""}>${st.step===Q.length-1?"Ver resultado":"Próxima"}</button></div>`;
+  card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.a[q.id]=+b.dataset.i;st.step++;save();render();});
+  document.getElementById("back").onclick=()=>{st.step--;save();render();};
+  document.getElementById("next").onclick=()=>{if(st.a[q.id]!==undefined){st.step++;save();render();}};
+  const f=card.querySelector('.opt[aria-pressed="true"]')||card.querySelector(".opt");if(f&&st.step>0)f.focus({preventScroll:true});
+}
+
+function calc(){
+  const a=st.a,g=k=>a[k]??0;
+  const avalN=[12,40,100,200][g("aval")],respF=[.05,.35,.75,1][g("resp")],msgN=[6,20,55,110][g("msg")],intH=[1.5,3.5,7.5,12][g("int")];
+  const F=[
+   {k:"rep",n:"Reputação e avaliações",s:20+45*(1-respF)+35*g("aval")/3,h:avalN*4.5/60,
+    d:"A IA escreve rascunhos de resposta personalizados para cada avaliação, no idioma do hóspede, e a equipe só revisa e publica.",
+    p:"Primeiro passo: um modelo de respostas com o tom do hotel e uma rotina diária de 15 minutos."},
+   {k:"atd",n:"Atendimento multilíngue (WhatsApp e site)",s:20+35*g("msg")/3+25*g("estr")/3+[0,12,20][g("noite")],h:msgN*30*.4*2.5/60,
+    d:"Um assistente responde dúvidas frequentes (horários, estacionamento, transfer, políticas) a qualquer hora e em vários idiomas, e passa para a equipe o que precisa de gente.",
+    p:"Primeiro passo: levantar as 30 perguntas mais comuns e montar a base de respostas."},
+   {k:"mkt",n:"Marketing, site e OTAs",s:30+20*g("cont")+15*g("estr")/3,h:[2,4,6][g("cont")],
+    d:"Descrições de quartos e pacotes, posts, campanhas e textos para Booking e Expedia, em português, inglês e espanhol, em minutos.",
+    p:"Primeiro passo: reescrever as descrições das OTAs e montar um calendário mensal de posts."},
+   {k:"rev",n:"Revenue e preços",s:[20,45,70][g("preco")]+15*g("porte")/3,h:0,
+    d:"A IA ajuda a ler o histórico de ocupação, eventos da cidade e preços dos concorrentes, e sugere ajustes de tarifa para a gerência decidir.",
+    p:"Primeiro passo: uma planilha de acompanhamento semanal com análise assistida por IA."},
+   {k:"bo",n:"Back-office e gestão",s:20+60*g("int")/3+10*g("porte")/3,h:intH*4.3*.3,
+    d:"E-mails, relatórios, escalas, procedimentos (POPs) e material de treinamento da equipe saem em uma fração do tempo.",
+    p:"Primeiro passo: ChatGPT organizado para a gerência, com modelos prontos e regras de uso de dados (LGPD)."}
+  ].map(f=>({...f,s:clamp(f.s)})).sort((x,y)=>y.s-x.s);
+  const score=clamp(F.reduce((t,f)=>t+f.s,0)/F.length+[6,3,-4][g("ia")]);
+  const hours=Math.round(F.reduce((t,f)=>t+f.h,0));
+  return {F,score,hours};
+}
+
+function summary(r){
+  const top=r.F.slice(0,3).map((f,i)=>`${i+1}. ${f.n} (${f.s}/100)`).join("\n");
+  return `Diagnóstico de IA – Meu Hotel Online\nHotel: ${st.hotel||"não informado"}${st.nome?`\nContato: ${st.nome}`:""}\nPotencial de IA: ${r.score}/100\nEconomia estimada: ~${r.hours} h/mês\nFrentes prioritárias:\n${top}\n\nQuero receber o plano de implantação.`;
+}
+
+function showRes(){
+  const r=calc();
+  quiz.style.display="none";res.style.display="block";
+  document.getElementById("sc").innerHTML=`${r.score}<small>/100</small>`;
+  document.getElementById("rt").textContent=(st.hotel?st.hotel+": ":"")+(r.score>=65?"potencial alto de IA":r.score>=45?"bom potencial de IA":"potencial de IA para começar aos poucos");
+  document.getElementById("hh").textContent=`~${r.hours} h`;
+  document.getElementById("fronts").innerHTML=r.F.map((f,i)=>`<div class="fr"><div class="frh"><h3>${esc(f.n)}</h3><span class="tag ${i<3?"hi":""}">${i<3?"Prioridade "+(i+1):"Depois"} · ${f.s}/100</span></div>
+    <div class="meter"><i style="width:${f.s}%"></i></div><p>${esc(f.d)}</p><p><b>${esc(f.p)}</b>${f.h?` Economia estimada: ~${Math.round(f.h)} h/mês.`:""}</p></div>`).join("");
+  const txt=summary(r),wa=document.getElementById("wa"),msg=document.getElementById("msg");
+  wa.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt);wa.target="_blank";wa.rel="noopener";
+  msg.textContent="";
+  document.getElementById("cp").onclick=()=>copy(txt,"Diagnóstico copiado.");
+  document.getElementById("again").onclick=()=>{st={step:-1,hotel:st.hotel,nome:st.nome,a:{}};save();render();window.scrollTo(0,0);};
+  res.scrollIntoView({block:"start"});
+}
+async function copy(t,ok){const m=document.getElementById("msg");try{await navigator.clipboard.writeText(t);m.textContent=ok;}catch(e){m.textContent="Não foi possível copiar automaticamente. Selecione e copie o resumo:\n"+t;}}
+render();
+}
+</script>
+</body>
+</html>
