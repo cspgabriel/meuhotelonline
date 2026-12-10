@@ -57,9 +57,12 @@ meuhotelonline.com.br/
 
 O site está implantado nativamente no Cloudflare Pages com SSL global automático:
 ```bash
-# Atualizar deploy quando houver mudanças locais
-npx wrangler pages deploy . --project-name=meuhotelonline --branch=main --commit-dirty=true
+# Build e publicação SÓ da pasta dist (passo a passo completo em AGENTS.md)
+node scripts/build-demo.cjs
+npx wrangler pages deploy dist --project-name=meuhotelonline --branch=main
 ```
+
+Passo a passo para agentes, conta Cloudflare e erros conhecidos: [AGENTS.md](AGENTS.md).
 
 ---
 
